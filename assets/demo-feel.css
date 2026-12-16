@@ -62,3 +62,10 @@ html.feel-on .float-cta { opacity: 0; visibility: hidden; pointer-events: none; 
 .feel .feel-in .feel-btns a[data-feel='no'] { color: #5a6375; }
 .feel .feel-in a.th-report, .feel .feel-in a.th-report:hover { color: #fff; text-decoration: none; }
 .feel .feel-send { font-weight: 900; }
+
+.feel-memo { display: block; margin: 0 0 20px; }
+.feel-memo span { display: block; margin-bottom: 10px; font-size: 16px; font-weight: 700; }
+.feel-memo textarea { width: 100%; box-sizing: border-box; padding: 14px 16px; border: 2px solid #c5cad5; border-radius: 12px; font: 16px/1.7 'Noto Sans JP', sans-serif; color: inherit; background: #fff; resize: vertical; }
+.feel-memo textarea::placeholder { color: #6b7384; }
+.thanks .th-deal { margin: 0 0 24px; padding: 18px 20px; border-radius: 12px; background: #fff1b8; font-size: 17px; line-height: 1.8; }
+.thanks .th-deal b { font-size: 1.25em; font-weight: 900; color: #c21f1f; }

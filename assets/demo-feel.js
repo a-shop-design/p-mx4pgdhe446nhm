@@ -1,7 +1,7 @@
 /*! デモの感想（3択）と、ありがとうページ。選んだ内容は 'jl:feel' で track.js に渡す（GASへの送信は track.js） */
 (function () {
-  function tell(v, d) {
-    document.dispatchEvent(new CustomEvent('jl:feel', { detail: { v: v, d: d || '' } }));
+  function tell(v, d, m) {
+    document.dispatchEvent(new CustomEvent('jl:feel', { detail: { v: v, d: d || '', m: m || '' } }));
   }
 
   // デモ：いちばん下の3択
@@ -35,9 +35,13 @@
     var picked = function () {
       return [].slice.call(th.querySelectorAll('.feel-wishes input:checked')).map(function (i) { return i.value; });
     };
-    th.addEventListener('change', function () { send.disabled = !picked().length; });
+    var memo = th.querySelector('.feel-memo textarea');
+    var ready = function () { send.disabled = !picked().length && !memo.value.trim(); };
+    th.addEventListener('change', ready);
+    memo.addEventListener('input', ready);
     send.addEventListener('click', function () {
-      tell('other', picked().join('・'));
+      tell('other', picked().join('・'), memo.value.trim());
+      memo.readOnly = true;
       send.hidden = true;
       th.querySelectorAll('.feel-wishes input').forEach(function (i) { i.disabled = true; });
       th.querySelector('.th-sent').textContent = 'ご希望を受け取りました。ご希望に合わせたデモをご覧になりたいときは、下のLINEからお声がけください。';

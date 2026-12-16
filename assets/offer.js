@@ -15,11 +15,13 @@
   }
   function show(r) {
     if (!r || !/^\d{4}-\d{2}-\d{2}$/.test(r.until)) return;
-    box.querySelector('[data-until]').textContent = label(r.until) + 'まで';
+    document.querySelectorAll('[data-until]').forEach(function (el) { el.textContent = label(r.until) + 'まで'; });
     if (!r.over) return;
     box.querySelector('[data-ended]').textContent = label(r.until);
     box.querySelector('.offer-on').hidden = true;
     box.querySelector('.offer-off').hidden = false;
+    var tz = document.querySelector('.offer-teaser');
+    if (tz) tz.hidden = true;
     var s = document.querySelector('[data-sticky]');
     if (s) s.textContent = 'LINEで質問する';
   }
